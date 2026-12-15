@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Singh | Full Stack & AI Developer</title>
+  <meta name="description" content="Ayush Singh, B.Tech IT graduate. Full stack and applied AI developer building real-time apps, payment systems, e-commerce backends and LangGraph AI agents." />
+  <meta property="og:title" content="Ayush Singh | Full Stack & AI Developer" />
+  <meta property="og:description" content="Five live projects: Live Collab Board, ShopFlow, PayLite, Job Hunter Agent and InsightBot." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Intro loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo"><span>A</span><span>S</span></div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo" aria-label="Ayush Singh, home">
+      <span class="logo-mark">AS</span><span class="logo-text">Ayush<b>.</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" data-link>About</a>
+      <a href="#projects" data-link>Projects</a>
+      <a href="#skills" data-link>Skills</a>
+      <a href="#achievements" data-link>Achievements</a>
+      <a href="#education" data-link>Education</a>
+      <a href="#contact" data-link>Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Switch dark or light theme">
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="badge reveal"><span class="dot"></span> Open to Full Stack &amp; AI roles · Pan-India · Remote</p>
+        <p class="hero-kicker reveal">Full Stack &amp; Python / AI Developer</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Hi, I'm</span></span>
+          <span class="line"><span class="word name" data-text="Ayush Singh">Ayush Singh</span></span>
+        </h1>
+        <p class="hero-role reveal">I build <span class="typed" id="typed">full stack web apps</span><span class="caret">|</span></p>
+        <p class="hero-sub reveal">B.Tech IT graduate shipping real products: real-time boards, payment wallets, e-commerce backends and AI agents that write SQL and match jobs. Every project below is live, so you can try it right now.</p>
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary magnetic"><span>See my projects</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://github.com/Ayush0023" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span>GitHub</span></a>
+        </div>
+        <div class="hero-stats reveal">
+          <div class="stat"><b data-count="5">0</b><span>live projects</span></div>
+          <div class="stat"><b data-count="200" data-suffix="+">0</b><span>automated tests</span></div>
+          <div class="stat"><b data-count="3">0</b><span>stacks: JS · Java · Python</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="orbit">
+          <div class="core"><span>AS</span></div>
+          <div class="ring r1"><i class="chip c1">React</i><i class="chip c2">Node.js</i><i class="chip c3">TypeScript</i></div>
+          <div class="ring r2"><i class="chip c4">Spring Boot</i><i class="chip c5">Django</i><i class="chip c6">FastAPI</i></div>
+          <div class="ring r3"><i class="chip c7">LangGraph</i><i class="chip c8">PostgreSQL</i><i class="chip c9">Redis</i></div>
+        </div>
+        <div class="code-card tilt">
+          <div class="code-head"><i></i><i></i><i></i><span>ayush.ts</span></div>
+<pre><code><span class="k">const</span> <span class="v">ayush</span> = {
+  role: <span class="s">"Full Stack + AI Dev"</span>,
+  stack: [<span class="s">"React"</span>, <span class="s">"Java"</span>, <span class="s">"Python"</span>],
+  ships: <span class="s">"real, live apps"</span>,
+  status: <span class="s">"open to work"</span> <span class="c">// ✓</span>
+};</code></pre>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>React</span><span>✦</span><span>TypeScript</span><span>✦</span><span>Node.js</span><span>✦</span><span>Socket.IO</span><span>✦</span><span>Java 21</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Django REST</span><span>✦</span><span>Celery</span><span>✦</span><span>FastAPI</span><span>✦</span><span>LangGraph</span><span>✦</span><span>DuckDB</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Redis</span><span>✦</span><span>Docker</span><span>✦</span>
+        <span>React</span><span>✦</span><span>TypeScript</span><span>✦</span><span>Node.js</span><span>✦</span><span>Socket.IO</span><span>✦</span><span>Java 21</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Django REST</span><span>✦</span><span>Celery</span><span>✦</span><span>FastAPI</span><span>✦</span><span>LangGraph</span><span>✦</span><span>DuckDB</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Redis</span><span>✦</span><span>Docker</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 · About</span>
+        <h2>Builder first. <span class="grad">Learner always.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm Ayush, a B.Tech Information Technology graduate who likes turning an idea into something people can actually open and use.</p>
+          <p>My projects cover the whole stack: a real-time Kanban board with live presence, a wallet that keeps money safe under concurrent payments, a Django e-commerce backend with background jobs, and two AI agents built with LangGraph. I also completed <b>Accenture's ETL Developer training</b> (Informatica PowerCenter), building a telecom data warehouse on an Oracle star schema.</p>
+          <p>I write tests, care about clean UI, and deploy what I build.</p>
+        </div>
+        <div class="about-cards">
+          <div class="mini-card reveal tilt"><div class="mini-ic">⚡</div><h3>Real-time</h3><p>WebSockets, presence, optimistic updates and conflict-safe edits.</p></div>
+          <div class="mini-card reveal tilt"><div class="mini-ic">🔒</div><h3>Reliable backends</h3><p>Transactions, row locks, idempotency, JWT auth and rate limits.</p></div>
+          <div class="mini-card reveal tilt"><div class="mini-ic">🧠</div><h3>Applied AI</h3><p>LangGraph agents, self-correcting SQL, embeddings and fallbacks.</p></div>
+          <div class="mini-card reveal tilt"><div class="mini-ic">🚀</div><h3>Shipped</h3><p>Dockerised, tested and deployed. Every app here is live.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 · Projects</span>
+        <h2>Things I've <span class="grad">built and shipped</span></h2>
+        <p class="section-sub">Click "Live demo" to try any of them. They run on a free host, so the first open after a quiet spell can take 30 to 60 seconds.</p>
+      </div>
+
+      <div class="filters reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="fullstack">Full stack</button>
+        <button class="filter" data-filter="backend">Backend</button>
+        <button class="filter" data-filter="ai">AI</button>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <!-- 1 -->
+        <article class="project reveal" data-cat="fullstack" style="--accent:#10b981;--accent2:#34d399">
+          <div class="project-glow"></div>
+          <div class="project-art art-board" aria-hidden="true">
+            <div class="col"><i></i><i class="mv"></i><i></i></div>
+            <div class="col"><i></i><i></i></div>
+            <div class="col"><i></i></div>
+            <span class="avatars"><b></b><b></b><b></b></span>
+          </div>
+          <div class="project-body">
+            <div class="project-top"><span class="num">01</span><span class="tag">Real-time · Full stack</span></div>
+            <h3>Live Collab Board</h3>
+            <p class="desc">A real-time team task board, like a small Trello. Drag a card and everyone on the board sees it move instantly, with live presence and conflict-safe edits.</p>
+            <ul class="points">
+              <li>Socket.IO sync, presence avatars and optimistic updates with rollback</li>
+              <li>Owner / Member / Viewer roles, invite links with expiry</li>
+              <li>Card versioning so two people never overwrite each other</li>
+            </ul>
+            <div class="stack"><span>React</span><span>TypeScript</span><span>Node / Express</span><span>Socket.IO</span><span>PostgreSQL</span><span>Prisma</span></div>
+            <div class="demo-login"><span>Demo login</span><code>demo</code><code>demo1234</code><button class="copy" data-copy="demo / demo1234" aria-label="Copy demo login">Copy</button></div>
+            <div class="actions">
+              <a class="btn btn-primary sm" href="https://live-collab-board.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Ayush0023/live-collab-board" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="project reveal" data-cat="backend fullstack" style="--accent:#6366f1;--accent2:#a5b4fc">
+          <div class="project-glow"></div>
+          <div class="project-art art-shop" aria-hidden="true">
+            <div class="prod"><i></i><b></b></div><div class="prod"><i></i><b></b></div><div class="prod"><i></i><b></b></div>
+            <span class="cart">🛒<em>3</em></span>
+          </div>
+          <div class="project-body">
+            <div class="project-top"><span class="num">02</span><span class="tag">E-commerce · Backend</span></div>
+            <h3>ShopFlow</h3>
+            <p class="desc">An e-commerce backend in Django REST Framework with a React storefront: catalog, cart, coupons, checkout, order tracking and a staff sales dashboard.</p>
+            <ul class="points">
+              <li>Stock locked with select_for_update, price snapshots on orders</li>
+              <li>Celery + Redis jobs: order emails, low-stock alerts, auto-cancel</li>
+              <li>Redis cache with versioned keys, OpenAPI docs, 66 backend tests</li>
+            </ul>
+            <div class="stack"><span>Django REST</span><span>Celery</span><span>Redis</span><span>PostgreSQL</span><span>JWT</span><span>React</span></div>
+            <div class="demo-login"><span>Demo login</span><code>demo@shopflow.local</code><code>Demo@12345</code><button class="copy" data-copy="demo@shopflow.local / Demo@12345" aria-label="Copy demo login">Copy</button></div>
+            <div class="actions">
+              <a class="btn btn-primary sm" href="https://shopflow-iiop.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Ayush0023/shopflow" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="project reveal" data-cat="backend fullstack" style="--accent:#14b8a6;--accent2:#99f6e4">
+          <div class="project-glow"></div>
+          <div class="project-art art-wallet" aria-hidden="true">
+            <div class="wcard"><span>PayLite</span><b>₹ 12,480</b><em>•••• 1234</em></div>
+            <div class="coins"><i>₹</i><i>₹</i><i>₹</i></div>
+          </div>
+          <div class="project-body">
+            <div class="project-top"><span class="num">03</span><span class="tag">Payments · Java</span></div>
+            <h3>PayLite</h3>
+            <p class="desc">A digital wallet like a small Paytm: add money, send with a PIN, request money and download statements. Money is simulated, but the safety rules are real.</p>
+            <ul class="points">
+              <li>Every transfer in one transaction with ordered row locks, no double spend</li>
+              <li>Idempotency keys, transaction PIN with lockout, daily limits</li>
+              <li>Admin can freeze wallets and reverse a wrong payment once</li>
+            </ul>
+            <div class="stack"><span>Java 21</span><span>Spring Boot 3</span><span>Spring Security</span><span>JPA</span><span>Flyway</span><span>React</span></div>
+            <div class="demo-login"><span>Demo login</span><code>ayush@paylite.dev</code><code>Demo@1234</code><code>PIN 1234</code><button class="copy" data-copy="ayush@paylite.dev / Demo@1234 / PIN 1234" aria-label="Copy demo login">Copy</button></div>
+            <div class="actions">
+              <a class="btn btn-primary sm" href="https://paylite-vube.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Ayush0023/paylite" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="project reveal" data-cat="ai fullstack" style="--accent:#a855f7;--accent2:#f0abfc">
+          <div class="project-glow"></div>
+          <div class="project-art art-match" aria-hidden="true">
+            <div class="ring-score"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><b>86</b></div>
+            <div class="skills-l"><i class="ok"></i><i class="ok"></i><i class="miss"></i></div>
+          </div>
+          <div class="project-body">
+            <div class="project-top"><span class="num">04</span><span class="tag">AI agent · Python</span></div>
+            <h3>Job Hunter Agent</h3>
+            <p class="desc">An AI job-search assistant. Upload a resume, pull jobs from public boards, and get a match score with the exact missing skills, plus a tailored cover note.</p>
+            <ul class="points">
+              <li>LangGraph agent: analyse → score → draft → review → revise once</li>
+              <li>Match score from skill coverage, embeddings (Chroma) and experience</li>
+              <li>Claim checker so drafts never invent skills; Kanban tracker</li>
+            </ul>
+            <div class="stack"><span>FastAPI</span><span>LangGraph</span><span>Groq LLM</span><span>Chroma</span><span>SQLAlchemy</span><span>React</span></div>
+            <div class="demo-login"><span>Login</span><code>Not needed, just open it</code></div>
+            <div class="actions">
+              <a class="btn btn-primary sm" href="https://job-hunter-agent-21b6.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Ayush0023/job-hunter-agent" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="project reveal" data-cat="ai" style="--accent:#f59e0b;--accent2:#fde68a">
+          <div class="project-glow"></div>
+          <div class="project-art art-chart" aria-hidden="true">
+            <div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i></div>
+            <code class="sql">SELECT product, SUM(sales)…</code>
+          </div>
+          <div class="project-body">
+            <div class="project-top"><span class="num">05</span><span class="tag">AI data analyst · Python</span></div>
+            <h3>InsightBot</h3>
+            <p class="desc">Upload any CSV or Excel file and ask questions in Hinglish or English. The agent writes SQL, checks it is safe, runs it, fixes its own mistakes and draws a chart.</p>
+            <ul class="points">
+              <li>Self-correcting SQL loop: up to 2 fixes plus an empty-result retry</li>
+              <li>sqlglot safety check: one read-only SELECT, row cap, timeout</li>
+              <li>Notebook cells, pinned dashboards, Indian number formatting, 83 tests</li>
+            </ul>
+            <div class="stack"><span>FastAPI</span><span>LangGraph</span><span>DuckDB</span><span>pandas</span><span>Groq LLM</span><span>React</span></div>
+            <div class="demo-login"><span>Login</span><code>Not needed, just open it</code></div>
+            <div class="actions">
+              <a class="btn btn-primary sm" href="https://insightbot-87x0.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Ayush0023/insightbot" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="sub-title reveal">Earlier projects</h3>
+      <div class="small-projects">
+        <div class="small-project reveal">
+          <span class="sp-ic">🌦️</span>
+          <div><h4>WeatherZone</h4><p>Responsive weather app with live conditions, geolocation and a 5-day forecast from the OpenWeatherMap REST API, updated without page reloads.</p><small>HTML · CSS · JavaScript · REST API</small>
+            <div class="sp-links"><a href="https://ayush0023.github.io/Weather-Zone/WeatherZone/index.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ayush0023/Weather-Zone" target="_blank" rel="noopener">Code ↗</a></div></div>
+        </div>
+        <div class="small-project reveal">
+          <span class="sp-ic">📈</span>
+          <div><h4>Crypto Tracker</h4><p>Real-time crypto prices and a portfolio dashboard on the CoinGecko REST API, with a responsive layout for mobile and desktop.</p><small>HTML · CSS · JavaScript · REST API</small>
+            <div class="sp-links"><a href="https://ayush0023.github.io/Crypto-Tracker/crypto-tracker/crypto-tracker-main/index.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ayush0023/Crypto-Tracker" target="_blank" rel="noopener">Code ↗</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 · Skills</span>
+        <h2>My <span class="grad">toolbox</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal tilt"><h3><span>{ }</span> Languages</h3><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>Python</span><span>C++</span><span>SQL</span></div></div>
+        <div class="skill-card reveal tilt"><h3><span>◐</span> Frontend</h3><div class="chips"><span>React</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Vite</span></div></div>
+        <div class="skill-card reveal tilt"><h3><span>⚙</span> Backend</h3><div class="chips"><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>Django REST</span><span>FastAPI</span><span>Flask</span><span>Socket.IO</span><span>REST APIs</span></div></div>
+        <div class="skill-card reveal tilt"><h3><span>✦</span> AI &amp; Data</h3><div class="chips"><span>LangGraph</span><span>LLM APIs</span><span>Embeddings</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>DuckDB</span></div></div>
+        <div class="skill-card reveal tilt"><h3><span>▤</span> Databases</h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>Oracle</span><span>Redis</span><span>Firestore</span><span>Prisma</span><span>JPA</span></div></div>
+        <div class="skill-card reveal tilt"><h3><span>⌘</span> Tools &amp; Cloud</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Docker</span><span>Render</span><span>Firebase</span><span>Informatica</span><span>VS Code</span></div></div>
+      </div>
+      <div class="core reveal">
+        <span>Core:</span> Data Structures &amp; Algorithms · OOP · DBMS · Operating Systems · Computer Networks · Data Warehousing (ETL)
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="section" id="achievements">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 · Achievements</span>
+        <h2>Highlights &amp; <span class="grad">learning</span></h2>
+      </div>
+      <div class="ach-grid">
+        <div class="ach reveal tilt"><b data-count="5">0</b><h3>Live production apps</h3><p>Five full projects built, Dockerised and deployed, each with a working demo.</p></div>
+        <div class="ach reveal tilt"><b data-count="200" data-suffix="+">0</b><h3>Automated tests</h3><p>Backend and frontend tests with pytest and Vitest across the projects.</p></div>
+        <div class="ach reveal tilt"><b data-count="3">0</b><h3>Backend stacks</h3><p>Node.js / Express, Java Spring Boot and Python (Django, FastAPI) in real apps.</p></div>
+        <div class="ach reveal tilt"><b data-count="2">0</b><h3>AI agents</h3><p>LangGraph agents with self-correction, safety checks and offline fallbacks.</p></div>
+      </div>
+      <div class="cert reveal tilt">
+        <div class="cert-badge"><span>✓</span></div>
+        <div class="cert-body">
+          <span class="tl-date">Accenture · Certification</span>
+          <h3>ETL Developer Training, Informatica PowerCenter</h3>
+          <p>Built a telecom data warehouse capstone on an Oracle star schema (7 dimension and 5 fact tables). Designed ETL mappings with Lookup, Expression, Union, Sequence Generator and Update Strategy, ran and monitored workflows, and debugged failed loads with session logs and SQL overrides.</p>
+        </div>
+      </div>
+      <h3 class="sub-title reveal">Courses &amp; certifications</h3>
+      <div class="courses">
+        <div class="course reveal tilt"><span class="course-ic">🏢</span><div><small>Accenture</small><h4>ETL Developer Training, Informatica PowerCenter</h4></div></div>
+        <div class="course reveal tilt"><span class="course-ic">🎨</span><div><small>Udemy</small><h4>Front-End Web Development</h4></div></div>
+        <div class="course reveal tilt"><span class="course-ic">🧩</span><div><small>Udemy</small><h4>Full-Stack Web Development</h4></div></div>
+        <div class="course reveal tilt"><span class="course-ic">🤖</span><div><small>Udemy</small><h4>AI &amp; Machine Learning</h4></div></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="section-head reveal">
+        <span class="eyebrow">05 · Education</span>
+        <h2>Where I <span class="grad">learned</span></h2>
+      </div>
+      <div class="edu reveal tilt">
+        <div class="edu-ic">🎓</div>
+        <div>
+          <h3>B.Tech, Information Technology</h3>
+          <p class="tl-org">G. L. Bajaj Institute of Technology and Management (AKTU), Delhi NCR</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal">
+        <div class="contact-glow"></div>
+        <span class="eyebrow">06 · Contact</span>
+        <h2>Let's build something <span class="grad">great together.</span></h2>
+        <p>I'm looking for Software Developer, Full Stack and Applied AI roles. Open to relocate anywhere in India, and to remote or hybrid work.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary magnetic" href="https://www.linkedin.com/in/ayush-singh-5aa834259" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+            <span>Connect on LinkedIn</span></a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/Ayush0023" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span>See my GitHub</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Ayush Singh. Designed &amp; built from scratch.</p>
+    <a href="#home" class="to-top" aria-label="Back to top">↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
